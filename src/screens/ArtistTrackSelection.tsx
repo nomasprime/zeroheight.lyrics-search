@@ -1,4 +1,5 @@
 import * as React from 'react';
+import escapeStringRegexp from 'escape-string-regexp';
 
 import { useArtistTracks } from '../hooks/useArtistTracks.tsx';
 
@@ -29,7 +30,7 @@ function ArtistTrackSelection() {
   let html: string;
   let number: number = 0;
 
-  html = lyrics.replace(new RegExp(`${search}`, 'gi'),
+  html = lyrics.replace(new RegExp(escapeStringRegexp(search), 'gi'),
     (match: string) => {
       if (match) number++;
       return `<strong>${match}</strong>`
