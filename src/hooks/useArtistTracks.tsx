@@ -2,7 +2,7 @@ import * as React from "react";
 import XMLParser from "react-xml-parser";
 
 export const useArtistTracks = (artist: string) => {
-  const [trackNames, setTrackNames] = React.useState([]);
+  const [trackNames, setTrackNames] = React.useState<string[]>([]);
 
   function getTracks() {
     fetch(`https://musicbrainz.org/ws/2/release/?artist=${artist}`)
