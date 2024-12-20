@@ -8,13 +8,14 @@ function ArtistTrackSelection() {
     '8b477559-946e-4ef2-9fe1-446cff8fdd79': 'Natasha Bedingfield',
     '27bc6f5b-4585-49ab-8d7d-c62b59f5f010': 'Becky Hill',
     'c0ef2ba5-a7b7-40ea-bd27-30acccfcac11': 'Lauv',
-    '4757df70-6c3e-46b8-99c0-a68644595c9a': 'Julia Michaels',
+    '4757df70-6c3e-46b8-99c0-a68644595c9a': 'Julia Michaels'
   };
 
   const [artist, setArtist] = React.useState(Object.keys(artists)[0]);
   const { artistTracks } = useArtistTracks(artist);
   let track = artistTracks[0];
   const [lyrics, setLyrics] = React.useState('');
+  const [search, setSearch] = React.useState('');
 
   const handleClick = async () => {
     const data = await fetch(
@@ -24,6 +25,16 @@ function ArtistTrackSelection() {
     const json = await data.json();
     setLyrics(json.lyrics);
   };
+
+  let html: string;
+  let number: number = 0;
+
+  html = lyrics.replace(new RegExp(`${search}`, 'gi'),
+    (match: string) => {
+      if (match) number++;
+      return `<strong>${match}</strong>`
+    }
+  );
 
   return (
     <>
@@ -59,7 +70,13 @@ function ArtistTrackSelection() {
 
       <button onClick={handleClick}>Get the lyrics</button>
 
-      <div className="custom-div">{lyrics}</div>
+      {lyrics && (
+        <div className="custom-div">
+          <input className="custom-input" type="text" placeholder="Search lyrics..." onChange={(e) => setSearch(e.currentTarget.value)} />
+          <span className="custom-span">{number}</span>
+          <div dangerouslySetInnerHTML={{__html: html}} />
+        </div>
+      )}
     </>
   );
 }

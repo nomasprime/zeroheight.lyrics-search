@@ -101,5 +101,26 @@ button {
 }
 
 .custom-div {
-  margin-top: 2em;
+  margin: auto;
+  margin-top: 3rem;
+  max-width: 750px;
+}
+
+.custom-input {
+  max-width: 250px;
+  position: relative;
+  appearance: none;
+  font-size: 1.15rem;
+  padding: 0.675em 6em 0.675em 1em;
+  background-color: #fff;
+  border: 1px solid #caced1;
+  border-radius: 0.25rem;
+  color: #000;
+  margin-bottom: 2rem;
+}
+
+.custom-span {
+  margin-left: 1rem;
+  font-size: 3rem;
+  vertical-align: middle;
 }
