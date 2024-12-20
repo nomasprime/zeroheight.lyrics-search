@@ -4,22 +4,24 @@ import XMLParser from "react-xml-parser";
 export const useArtistTracks = (artist: string) => {
   const [trackNames, setTrackNames] = React.useState<string[]>([]);
 
-  function getTracks() {
+  React.useEffect(() => {
+    let ignore = false;
+
     fetch(`https://musicbrainz.org/ws/2/release/?artist=${artist}`)
       .then((response) => response.text())
       .then((text) => {
         const xml: releaseResponse = new XMLParser().parseFromString(text);
 
-        setTrackNames([
+        if (!ignore) setTrackNames([
           ...new Set(
             xml.children[0].children.map((child) => child.children[0].value)
           ),
         ]);
       });
-  }
 
-  React.useEffect(() => {
-    getTracks();
+    return () => {
+      ignore = true;
+    }
   }, [artist]);
 
   return {
