@@ -27,15 +27,22 @@ function ArtistTrackSelection() {
     setLyrics(json.lyrics);
   };
 
-  let html: string;
+  let html: string = lyrics;
   let number: number = 0;
 
-  html = lyrics.replace(new RegExp(escapeStringRegexp(search), 'gi'),
-    (match: string) => {
-      if (match) number++;
-      return `<strong>${match}</strong>`
-    }
-  );
+  if (search) {
+    let escapedSearch: string;
+    escapedSearch = escapeStringRegexp(search);
+
+    html = lyrics.replace(new RegExp(escapedSearch.replace(/ /g, '\\s+'), 'gi'),
+      (match: string) => {
+        if (match) number++;
+        return `<strong>${match}</strong>`
+      }
+    );
+  }
+
+  html = html.replace(/\n/g, '<br />');
 
   return (
     <>
