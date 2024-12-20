@@ -1,9 +1,9 @@
 import * as React from 'react';
 
-import { useArtistTracks, useTrackLyrics } from '../hooks/useArtistTracks';
+import { useArtistTracks } from '../hooks/useArtistTracks.tsx';
 
 function ArtistTrackSelection() {
-  const artists = {
+  const artists: {[key: string]: string} = {
     'cc197bad-dc9c-440d-a5b5-d52ba2e14234': 'Coldplay',
     '8b477559-946e-4ef2-9fe1-446cff8fdd79': 'Natasha Bedingfield',
     '27bc6f5b-4585-49ab-8d7d-c62b59f5f010': 'Becky Hill',
@@ -12,10 +12,18 @@ function ArtistTrackSelection() {
   };
 
   const [artist, setArtist] = React.useState(Object.keys(artists)[0]);
-  const [track, setTrack] = React.useState('');
+  const { artistTracks } = useArtistTracks(artist);
+  let track = artistTracks[0];
+  const [lyrics, setLyrics] = React.useState('');
 
-  const { trackNames } = useArtistTracks(artist);
-  // const { lyrics } = useTrackLyrics({ artist: artists[artist], track });
+  const handleClick = async () => {
+    const data = await fetch(
+      `https://api.lyrics.ovh/v1/${encodeURIComponent(artists[artist])}/${encodeURIComponent(track)}`
+    );
+
+    const json = await data.json();
+    setLyrics(json.lyrics);
+  };
 
   return (
     <>
@@ -32,7 +40,7 @@ function ArtistTrackSelection() {
           onChange={(e) => setArtist(e.currentTarget.value)}
         >
           {Object.entries(artists).map(([value, name]) => (
-            <option value={value}>{name}</option>
+            <option key={value} value={value}>{name}</option>
           ))}
         </select>
       </div>
@@ -41,15 +49,17 @@ function ArtistTrackSelection() {
         <select
           name="tracks"
           id="tracks"
-          onChange={(e) => setTrack(e.currentTarget.value)}
+          onChange={(e) => {track = e.currentTarget.value}}
         >
-          {trackNames.map((trackName) => (
-            <option value={trackName}>{trackName}</option>
+          {artistTracks.map((trackName) => (
+            <option key={trackName} value={trackName}>{trackName}</option>
           ))}
         </select>
       </div>
 
-      <button onClick={() => {}}>Get the lyrics</button>
+      <button onClick={handleClick}>Get the lyrics</button>
+
+      <div className="custom-div">{lyrics}</div>
     </>
   );
 }

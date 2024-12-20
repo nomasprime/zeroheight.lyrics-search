@@ -99,3 +99,7 @@ button {
   border-top: var(--size) solid black;
   top: 55%;
 }
+
+.custom-div {
+  margin-top: 2em;
+}

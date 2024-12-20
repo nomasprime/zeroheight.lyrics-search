@@ -2,7 +2,7 @@ import * as React from "react";
 import XMLParser from "react-xml-parser";
 
 export const useArtistTracks = (artist: string) => {
-  const [trackNames, setTrackNames] = React.useState<string[]>([]);
+  const [artistTracks, setArtistTracks] = React.useState<string[]>([]);
 
   React.useEffect(() => {
     let ignore = false;
@@ -12,11 +12,16 @@ export const useArtistTracks = (artist: string) => {
       .then((text) => {
         const xml: releaseResponse = new XMLParser().parseFromString(text);
 
-        if (!ignore) setTrackNames([
-          ...new Set(
-            xml.children[0].children.map((child) => child.children[0].value)
-          ),
-        ]);
+        if (!ignore) {
+          setArtistTracks([
+            ...new Set(
+              xml.children[0].children.map(
+                (child) => child.children[0].value
+              )
+            ),
+          ]);
+
+        }
       });
 
     return () => {
@@ -25,7 +30,7 @@ export const useArtistTracks = (artist: string) => {
   }, [artist]);
 
   return {
-    trackNames,
+    artistTracks,
   };
 };
 
